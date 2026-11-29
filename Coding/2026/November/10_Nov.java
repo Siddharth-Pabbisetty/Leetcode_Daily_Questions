@@ -1,0 +1,18 @@
+// Daily Problem 10th November
+
+class Solution {
+    public int climbStairs(int n, int[] costs) {
+        costs=IntStream.concat(IntStream.of(0), Arrays.stream(costs)).toArray();
+        int a=costs[n];
+        int b=Integer.MAX_VALUE/2;
+        int c=Integer.MAX_VALUE/2;
+        for(int i=n-1;i>=0;i--)
+        {
+            int curr=costs[i]+Math.min(a+1,Math.min(b+4,c+9));
+            c=b;
+            b=a;
+            a=curr;
+        }
+        return a;
+    }
+}
