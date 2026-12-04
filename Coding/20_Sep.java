@@ -30,7 +30,6 @@ class Router {
 
         return true;
     }
-
     public int[] forwardPacket() {
         if(packets.isEmpty())
             return new int[] {};
