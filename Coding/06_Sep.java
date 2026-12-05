@@ -5,7 +5,9 @@ class Solution {
     static long solve(int val)
     {
         if (val==0)
+        {
             return 0;
+        }
         int leadingZero=(31-Integer.numberOfLeadingZeros(val))>>1;
         int right=val-(1<<(leadingZero<<1));
         return arr[leadingZero]+right*(leadingZero+1L);
